@@ -1,0 +1,5 @@
+**
+!Dockerfile.simple
+!target/
+target/**
+!target/demo-0.0.1-SNAPSHOT.jar

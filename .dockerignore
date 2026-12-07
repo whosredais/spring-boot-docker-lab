@@ -1,0 +1,12 @@
+target/
+.git/
+.gitignore
+README.md
+HELP.md
+.idea/
+*.iml
+.env
+.env.*
+reports/
+__pycache__/
+*.pyc

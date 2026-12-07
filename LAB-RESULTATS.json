@@ -1,0 +1,105 @@
+{
+  "spring_boot": "4.2.0",
+  "java_target": 17,
+  "checks": {
+    "mode-developpement": {
+      "status": 200,
+      "body": "Bonjour depuis Spring Boot!",
+      "seconds_until_ready": 45.935
+    },
+    "jar-autonome": {
+      "status": 200,
+      "body": "Bonjour depuis Spring Boot!",
+      "seconds_until_ready": 6.195
+    },
+    "spring-lab-initial": {
+      "hello": {
+        "status": 200,
+        "body": "Bonjour depuis Spring Boot!",
+        "seconds_until_ready": 6.339
+      },
+      "image": "spring-boot-demo:1.0",
+      "user": "0"
+    },
+    "spring-lab-defaut": {
+      "hello": {
+        "status": 200,
+        "body": "Bonjour depuis Spring Boot!",
+        "seconds_until_ready": 7.461
+      },
+      "greet": {
+        "status": 200,
+        "body": "Bonjour depuis Spring Boot!",
+        "seconds_until_ready": 0.03
+      },
+      "image": "spring-boot-demo:1.0",
+      "user": "0"
+    },
+    "spring-lab-salut": {
+      "hello": {
+        "status": 200,
+        "body": "Bonjour depuis Spring Boot!",
+        "seconds_until_ready": 6.21
+      },
+      "greet": {
+        "status": 200,
+        "body": "Salut depuis Spring Boot!",
+        "seconds_until_ready": 0.016
+      },
+      "image": "spring-boot-demo:1.0",
+      "user": "0"
+    },
+    "spring-lab-optimise": {
+      "hello": {
+        "status": 200,
+        "body": "Bonjour depuis Spring Boot!",
+        "seconds_until_ready": 7.607
+      },
+      "greet": {
+        "status": 200,
+        "body": "Salut depuis Spring Boot!",
+        "seconds_until_ready": 0.028
+      },
+      "image": "spring-boot-demo:2.0",
+      "user": "10001"
+    },
+    "postgres": {
+      "http": "Salut depuis Spring Boot!",
+      "jdbc_select_1": true,
+      "network_dns": "pg-demo",
+      "secrets_in_source": false
+    },
+    "nettoyage_cible": true
+  },
+  "images": {
+    "1.0": {
+      "Id": "sha256:dda82f73ac1a6118960fbfad885325e13a95098e5d19ccb208bdeb9affff0ab5",
+      "Size": 191354133,
+      "Created": "2026-12-07T20:08:46.807212908Z",
+      "Architecture": "amd64",
+      "Os": "linux",
+      "user": "",
+      "layers": 7
+    },
+    "2.0": {
+      "Id": "sha256:896655e6c9dd0097be92ab1a2106aae809dc1de715078ed1529e5a90dbbcbfde",
+      "Size": 88908907,
+      "Created": "2026-12-07T20:12:11.339365466Z",
+      "Architecture": "amd64",
+      "Os": "linux",
+      "user": "10001:10001",
+      "layers": 8
+    }
+  },
+  "build_seconds": {
+    "multi": 169.44,
+    "cached": 5.05
+  },
+  "reduction_percent": 53.54,
+  "runtime_without_compiler_or_maven": true,
+  "cleanup": {
+    "lab_containers_remaining": 0,
+    "postgres_network_and_volume_removed": true,
+    "preexisting_running_containers_preserved": true
+  }
+}

@@ -1,0 +1,42 @@
+name: spring-docker-lab
+
+services:
+  pg-demo:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_DB: mydb
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Définir POSTGRES_PASSWORD dans un fichier env local}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d mydb"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    networks: [demo-net]
+
+  spring-demo:
+    image: spring-boot-demo:postgres
+    build:
+      context: .
+      args:
+        MAVEN_PROFILE: postgres
+    depends_on:
+      pg-demo:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      GREETING: ${GREETING:-Bonjour}
+      LAB_DATABASE_ENABLED: "true"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://pg-demo:5432/mydb
+      SPRING_DATASOURCE_USERNAME: lab
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Définir POSTGRES_PASSWORD}
+    networks: [demo-net]
+
+networks:
+  demo-net:
+
+volumes:
+  pg-data:
